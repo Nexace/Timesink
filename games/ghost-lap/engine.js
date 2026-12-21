@@ -8,8 +8,7 @@
 //  • the rasp: exhaust and air noise in the 2-6 kHz band, opening up with the throttle
 // plus a cut on every upshift, pops and crackle on the overrun and the rev limiter. The player's car and
 // the nearest rival (panned left/right and Doppler-shifted as it passes).
-import { isSoundEnabled, getVolume, onSoundStateChange } from "/shared/sound.js";
-import { getSharedAudioContext } from "/shared/audio.js";
+import { isSoundEnabled, getVolume, onSoundStateChange, getSharedAudioContext } from "/shared/audio.js";
 import { V8, engineGear, engineRpm } from "./race.js";
 
 const LOOP_URL = new URL("./audio/v8-loop.wav", import.meta.url).href;

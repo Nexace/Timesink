@@ -1,5 +1,5 @@
 import { initShell } from "/shared/shell.js";
-import { sfx, isSoundEnabled, setSoundEnabled } from "/shared/sound.js";
+import { sfx, isSoundEnabled, setSoundEnabled } from "/shared/audio.js";
 import { saveScore, getBestScore } from "/shared/scores.js";
 
 initShell({ crumb: "Redlight" });

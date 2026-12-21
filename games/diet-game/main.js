@@ -1,5 +1,5 @@
 import { initShell, escapeHtml, toast } from "/shared/shell.js";
-import { sfx } from "/shared/sound.js";
+import { sfx } from "/shared/audio.js";
 import { saveScore } from "/shared/scores.js";
 import { createRuleEngine } from "/shared/rule-engine.js";
 import { ATOMIC_NUMBERS, parseRoman, getMoonPhaseName, calorieTotals, findNonVegan, stripPlantQualified, FOOD_EMOJI_RE, FOOD_EMOJI_ALL_RE } from "./engine.js";

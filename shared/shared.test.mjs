@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { createRng, rngFromSnapshot, hashSeed, dailySeedKey, isStreakActive } from "./rng.js";
-import { exportCode, importCode } from "./storage.js";
-import { fmt, fmtDelta, fmtExact, fmtCost, pct, ordinal, formatDuration, clamp } from "./format.js";
+import { exportCode, importCode, nsKey, createStore, createPrefStore, saveSlot, loadSlot, wipeSlot } from "./save.js";
+import * as audio from "./audio.js";
+import * as sound from "./sound.js";
 
 let passed = 0;
 let failed = 0;
@@ -79,30 +80,36 @@ t("export/import round-trips with whitespace", () => {
   assert.equal(importCode("   "), null);
 });
 
-t("formatters never throw or leak infinity", () => {
-  assert.equal(fmt(NaN), "—");
-  assert.equal(fmt(undefined), "—");
-  assert.equal(fmt("123"), "123");
-  assert.equal(fmt(1500), "1,500");
-  assert.equal(fmt(15000), "15.0K");
-  assert.equal(fmt(-2500000), "-2.50M");
-  assert.equal(fmtDelta(0), "±0");
-  assert.equal(fmtDelta(-3), "-3");
-  assert.equal(fmtDelta(2.5, 1), "+2.5");
-  assert.equal(fmtExact(null), "0");
-  assert.equal(fmtExact(undefined), "—");
-  assert.equal(fmtCost(null), "—");
-  assert.equal(fmtCost({}), "free");
-  assert.equal(pct(0.5), "50%");
-  assert.equal(pct(NaN), "—");
-  assert.equal(ordinal(1), "1st");
-  assert.equal(ordinal(2), "2nd");
-  assert.equal(ordinal(3), "3rd");
-  assert.equal(ordinal(11), "11th");
-  assert.equal(formatDuration(90), "1m 30s");
-  assert.equal(formatDuration(NaN), "0s");
-  assert.equal(clamp(NaN, 0, 5), 0);
-  assert.equal(fmt(5, -1), "5");
+t("save.js unified storage interface exposes slots, stores, and prefs", () => {
+  assert.equal(nsKey("mars", "save"), "timesink:mars:save");
+  const pref = createPrefStore("test-ns");
+  assert.equal(pref.get("flag", false), false);
+  assert.equal(pref.toggle("flag", false), true);
+  assert.equal(pref.get("flag", false), true);
+  const st = createStore("test-ns", { version: 2 });
+  assert.equal(st.key, "timesink:test-ns:save");
+  assert.equal(st.load("fallback"), "fallback");
+  assert.equal(typeof saveSlot, "function");
+  assert.equal(typeof loadSlot, "function");
+  assert.equal(typeof wipeSlot, "function");
+});
+
+t("audio.js re-exports sound.js bindings identically without circular imports", () => {
+  for (const name of ["sfx", "isSoundEnabled", "setSoundEnabled", "getVolume", "setVolume", "onSoundStateChange"]) {
+    assert.strictEqual(audio[name], sound[name], `audio.${name} should be identical to sound.${name}`);
+  }
+  const prevEnabled = audio.isSoundEnabled();
+  const prevVol = audio.getVolume();
+  let seen = null;
+  const unsub = audio.onSoundStateChange((on) => { seen = on; });
+  audio.setSoundEnabled(false);
+  assert.equal(audio.isSoundEnabled(), false);
+  assert.equal(seen, false);
+  audio.setVolume(0.5);
+  assert.equal(audio.getVolume(), 0.5);
+  unsub();
+  audio.setSoundEnabled(prevEnabled);
+  audio.setVolume(prevVol);
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

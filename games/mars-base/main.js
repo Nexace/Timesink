@@ -1,6 +1,6 @@
 import { initShell, toast, openModal, confirmDialog, escapeHtml, setStreak, getStreak, getOperator, prefersReducedMotion, setImmersive, isImmersive } from "../../shared/shell.js";
 import { saveScore } from "../../shared/scores.js";
-import { createStore, createPrefStore, exportCode, importCode } from "../../shared/storage.js";
+import { createStore, createPrefStore, exportCode, importCode } from "../../shared/save.js";
 import { dailySeedKey } from "../../shared/rng.js";
 import { createInputManager } from "../../shared/engine.js";
 import { DT, SPEEDS, MAX_TICKS_PER_FRAME, TICK_RATE, REACH, DAILY_SCORE_SOL } from "./data/balance.js";

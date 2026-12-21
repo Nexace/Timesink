@@ -1,5 +1,5 @@
 import { initShell, escapeHtml, toast } from "/shared/shell.js";
-import { sfx } from "/shared/sound.js";
+import { sfx } from "/shared/audio.js";
 import { saveScore } from "/shared/scores.js";
 import {
   MISSIONS,

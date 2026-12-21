@@ -4,8 +4,7 @@
  *  First to 5. Bots from Easy to Insane, or a friend on the same keyboard.
  * ================================================================ */
 import { initShell, escapeHtml } from "/shared/shell.js";
-import { sfx } from "/shared/sound.js";
-import { playExplosion, playHit, playTone, setEngineHum } from "/shared/audio.js";
+import { sfx, playExplosion, playHit, playTone, setEngineHum } from "/shared/audio.js";
 import { saveGameScore, saveSlot, loadSlot } from "/shared/save.js";
 import { vignette, glow, createParticles } from "/shared/gfx.js";
 import {

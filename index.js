@@ -1,6 +1,6 @@
 import { initShell, escapeHtml, toast, prefersReducedMotion } from "/shared/shell.js";
 import { games, gameHref, liveGames } from "/shared/registry.js";
-import { sfx } from "/shared/sound.js";
+import { sfx } from "/shared/audio.js";
 import { icon } from "/shared/icons.js";
 import { getBestScore } from "/shared/scores.js";
 import { motif } from "/shared/motifs.js";

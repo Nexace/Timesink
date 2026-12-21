@@ -4,7 +4,7 @@
  * and seamless integration with the global cabinet sound controls.
  */
 
-import { sfx, isSoundEnabled, getVolume, onSoundStateChange } from "/shared/sound.js";
+import { sfx, isSoundEnabled, setSoundEnabled, getVolume, setVolume, onSoundStateChange } from "./sound.js";
 
 let audioCtx = null;
 let userInteracted = false;
@@ -253,4 +253,4 @@ export function setEngineHum(active, { throttle = 0.5, baseFreq = 55 } = {}) {
   }
 }
 
-export { sfx, isSoundEnabled };
+export { sfx, isSoundEnabled, setSoundEnabled, getVolume, setVolume, onSoundStateChange };
