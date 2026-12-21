@@ -1,7 +1,7 @@
 import { SITE, games, liveGames, getGame, getHowToPlay } from "./registry.js";
 import { icon } from "./icons.js";
-import { createPrefStore } from "./storage.js";
-import { sfx, setSoundEnabled, isSoundEnabled, onSoundStateChange, setVolume, getVolume } from "./sound.js";
+import { createPrefStore } from "./save.js";
+import { sfx, setSoundEnabled, isSoundEnabled, onSoundStateChange, setVolume, getVolume } from "./audio.js";
 import { dailySeedKey, isStreakActive } from "./rng.js";
 
 const prefs = createPrefStore("prefs");

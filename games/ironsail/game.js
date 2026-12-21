@@ -4,8 +4,7 @@
  *  storm island forts to capture them, and hunt the Ghost Ship and the Kraken.
  * ================================================================ */
 import { initShell, escapeHtml, toast } from "/shared/shell.js";
-import { sfx } from "/shared/sound.js";
-import { playExplosion, playHit, playTone, setEngineHum } from "/shared/audio.js";
+import { sfx, playExplosion, playHit, playTone, setEngineHum } from "/shared/audio.js";
 import { saveGameScore } from "/shared/save.js";
 import { createParticles, createLightLayer, vignette, glow } from "/shared/gfx.js";
 import {

@@ -1,4 +1,4 @@
-import { sfx, isSoundEnabled, getVolume, onSoundStateChange } from "../../../shared/sound.js";
+import { sfx, isSoundEnabled, getVolume, onSoundStateChange } from "../../../shared/audio.js";
 
 // Small ambient layer: filtered-noise wind (louder outside and in storms), rover motor hum,
 // plus one-shot synth blips for mining and alarms. Everything respects the cabinet's sound toggle.

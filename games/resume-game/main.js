@@ -1,5 +1,5 @@
 import { initShell, toast } from "/shared/shell.js";
-import { sfx } from "/shared/sound.js";
+import { sfx } from "/shared/audio.js";
 import { saveScore, getBestScore } from "/shared/scores.js";
 import { createRuleEngine } from "/shared/rule-engine.js";
 import { RESUME_RULES as ENGINE_RULES } from "./engine.js";

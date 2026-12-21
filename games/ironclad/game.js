@@ -10,7 +10,7 @@
 
 import { initShell } from "/shared/shell.js";
 import { getHowToPlay } from "/shared/registry.js";
-import { isSoundEnabled, getVolume } from "/shared/sound.js";
+import { isSoundEnabled, getVolume } from "/shared/audio.js";
 import { saveSlot, loadSlot } from "/shared/save.js";
 import {
   CRUISERS,

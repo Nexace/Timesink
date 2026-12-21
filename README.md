@@ -37,17 +37,15 @@ shared/           everything the games have in common
   base.css        reset, HUD shell, filters, buttons, stage, console, modal
   registry.js     the games list — the single source of truth
   shell.js        injects HUD/footer, clock, toggles, toasts, modals, fullscreen
-  storage.js      namespaced localStorage, save export/import codes
   scores.js       best-score records per game
-  save.js         save slots and score helpers for canvas games
-  sound.js        WebAudio synth blips (the cabinet SFX toggle and volume)
-  audio.js        extra synth voices: tones, lasers, explosions, engine hum
+  save.js         unified storage: save slots, scores, namespaced stores, prefs, export/import codes
+  audio.js        single audio interface: SFX voices, synth blips, cabinet toggle and volume
+  sound.js        internal WebAudio synth implementation (re-exported via audio.js)
   gfx.js          canvas helpers: textures, sprites, particles, lighting
   engine.js       game loop, keyboard/touch input, math helpers, A*
   rule-engine.js  escalating rule checker (Diet Game, Resume Game)
   rng.js          seeded PRNG (mulberry32) + daily seed helpers
   icons.js        inline SVG icon set
-  format.js       number formatting (K/M/B, deltas, costs)
 games/<slug>/     one folder per game, holding everything that game needs
   index.html      page shell + meta
   game.css        per-game styles
